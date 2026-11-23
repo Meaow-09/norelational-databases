@@ -9,25 +9,30 @@ const postsData = require("./data/posts.json");
 const URI = process.env.MONGODB_URI || "mongodb://localhost:27017/blog_db";
 
 async function main() {
-  await mongoose.connect(URI);
+    await mongoose.connect(URI);
 
-  // TODO: delete all existing documents from the users collection
-  // Hint: User.deleteMany({})
+    // TODO: delete all existing documents from the users collection
+    // Hint: User.deleteMany({})
+    await User.deleteMany({});
 
-  // TODO: delete all existing documents from the posts collection
+    // TODO: delete all existing documents from the posts collection
+    await Post.deleteMany({});
 
-  // TODO: insert all users from usersData into the database
-  // Hint: User.insertMany(usersData)
+    // TODO: insert all users from usersData into the database
+    // Hint: User.insertMany(usersData)
+    await User.insertMany(usersData);
 
-  // TODO: insert all posts from postsData into the database
+    // TODO: insert all posts from postsData into the database
+    await Post.insertMany(postsData);
 
-  // TODO: log how many users and posts were inserted
-  // Hint: User.countDocuments() returns the total count
+    // TODO: log how many users and posts were inserted
+    // Hint: User.countDocuments() returns the total count
+    await User.countDocuments();
 
-  await mongoose.disconnect();
+    await mongoose.disconnect();
 }
 
 main().catch((err) => {
-  console.error(err);
-  process.exit(1);
+    console.error(err);
+    process.exit(1);
 });
